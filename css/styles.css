@@ -60,7 +60,9 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   line-height: 1.55;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 img {
@@ -889,6 +891,8 @@ a {
   top: 1rem;
   right: 1rem;
   z-index: 2;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-sm);
 }
 
 .modal__grid {
@@ -1040,6 +1044,7 @@ a {
 .drawer {
   width: min(440px, 100%);
   height: 100%;
+  height: 100dvh;
   background: var(--surface);
   display: flex;
   flex-direction: column;
@@ -1173,7 +1178,7 @@ a {
 }
 
 .drawer__footer {
-  padding: 1.2rem 1.4rem 1.4rem;
+  padding: 1.2rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   background: var(--bg);
   display: flex;
@@ -1208,7 +1213,7 @@ a {
 /* ---------- Toast ---------- */
 .toast {
   position: fixed;
-  bottom: 1.4rem;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
@@ -1219,17 +1224,21 @@ a {
   font-size: 0.88rem;
   font-weight: 600;
   box-shadow: var(--shadow-md);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .hero__grid {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 
   .steps-grid {
@@ -1239,16 +1248,68 @@ a {
   .modal__grid {
     grid-template-columns: 1fr;
   }
+
+  .modal__media {
+    min-height: 0;
+    max-height: 360px;
+  }
 }
 
 @media (max-width: 680px) {
-  .nav {
+  .container {
+    width: 92%;
+  }
+
+  .topbar {
+    font-size: 0.76rem;
+  }
+
+  .topbar__inner {
+    gap: 0.2rem 0.6rem;
+    padding: 0.45rem 0;
+  }
+
+  .topbar__dot {
     display: none;
   }
 
-  .modes__grid,
-  .product-grid {
-    grid-template-columns: 1fr;
+  /* Encabezado compacto + barra de navegación rápida accesible en celular */
+  .header__inner {
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    padding: 0.75rem 0;
+  }
+
+  .brand__name {
+    font-size: 1.5rem;
+  }
+
+  .brand__sub {
+    font-size: 0.66rem;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    gap: 1.15rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav__link {
+    white-space: nowrap;
+    font-size: 0.86rem;
+  }
+
+  .cart-trigger {
+    padding: 0.5rem 0.85rem;
   }
 
   .cart-trigger__label {
@@ -1256,6 +1317,154 @@ a {
   }
 
   .hero {
-    padding-top: 2rem;
+    padding: 1.75rem 0 1.5rem;
+  }
+
+  .hero__desc {
+    font-size: 0.96rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__stats {
+    gap: 0.5rem;
+  }
+
+  .stat-pill {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .modes__grid,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-card {
+    padding: 1.3rem;
+  }
+
+  .catalog {
+    padding: 2.4rem 0 3rem;
+  }
+
+  .catalog__header {
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Evita el zoom automático de Safari en iPhone al tocar inputs */
+  .search-box input,
+  .text-input {
+    font-size: 16px;
+  }
+
+  .status-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .status-tab {
+    justify-content: center;
+    padding: 0.58rem 0.5rem;
+    font-size: 0.78rem;
+    gap: 0.3rem;
+    text-align: center;
+  }
+
+  .status-tab .status-dot {
+    display: none;
+  }
+
+  .category-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .product-card__body {
+    padding: 1rem;
+  }
+
+  .how-it-works {
+    padding: 2.8rem 0;
+  }
+
+  .step-card {
+    padding: 1.35rem;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Modal estilo hoja inferior (bottom sheet) en celulares */
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal {
+    border-radius: 20px 20px 0 0;
+    max-height: 92dvh;
+  }
+
+  .modal__media {
+    aspect-ratio: 4 / 3;
+    max-height: 270px;
+  }
+
+  .modal__body {
+    padding: 1.25rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom));
+    gap: 0.8rem;
+  }
+
+  .modal__title {
+    font-size: 1.65rem;
+  }
+
+  .modal__badges {
+    padding-right: 0;
+  }
+
+  /* Controles táctiles más cómodos en carrito */
+  .qty-control button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .drawer__header,
+  .drawer__content {
+    padding-inline: 1.1rem;
+  }
+
+  .drawer__footer {
+    padding-inline: 1.1rem;
   }
 }

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tata-Lyvo — Tienda de Bolsos | Disponibles y Bajo Encargo</title>
+  <meta
+    name="description"
+    content="Descubre nuestra colección de bolsos disponibles para entrega inmediata y modelos exclusivos bajo encargo."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Barra superior informativa -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Envío inmediato en bolsos disponibles</span>
+      <span class="topbar__dot" aria-hidden="true">•</span>
+      <span>Traemos modelos exclusivos bajo encargo</span>
+    </div>
+  </div>
+
+  <!-- Navegación principal -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="brand" aria-label="Inicio Tata-Lyvo">
+        <span class="brand__name" id="nombre-tienda">Tata-Lyvo</span>
+        <span class="brand__sub" id="subtitulo-tienda">Tienda de Bolsos</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#catalogo" class="nav__link" data-quick-filter="todos">Catálogo</a>
+        <a href="#catalogo" class="nav__link" data-quick-filter="disponible">Disponibles</a>
+        <a href="#catalogo" class="nav__link" data-quick-filter="encargo">Bajo encargo</a>
+        <a href="#como-funciona" class="nav__link">Cómo encargar</a>
+      </nav>
+
+      <button
+        type="button"
+        class="cart-trigger"
+        id="btn-abrir-carrito"
+        aria-label="Abrir bolsa de compra"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="cart-trigger__label">Mi bolsa</span>
+        <span class="cart-trigger__count" id="contador-carrito">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero editorial -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">Colección curada · Stock &amp; Bajo encargo</p>
+          <h1 class="hero__title">
+            Bolsos disponibles hoy y modelos <em>bajo encargo</em>.
+          </h1>
+          <p class="hero__desc">
+            Explora los bolsos que tenemos en stock para entrega inmediata o encarga el modelo
+            y color que más te guste. Transparente, sencillo y directo por WhatsApp.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#catalogo" class="btn btn--primary" data-quick-filter="disponible">
+              Ver disponibles ahora
+            </a>
+            <a href="#catalogo" class="btn btn--outline" data-quick-filter="encargo">
+              Explorar bajo encargo
+            </a>
+          </div>
+
+          <div class="hero__stats" aria-label="Resumen de inventario">
+            <div class="stat-pill stat-pill--disponible">
+              <span class="status-dot status-dot--disponible"></span>
+              <span><strong id="hero-count-disponible">0</strong> disponibles ahora</span>
+            </div>
+            <div class="stat-pill stat-pill--encargo">
+              <span class="status-dot status-dot--encargo"></span>
+              <span><strong id="hero-count-encargo">0</strong> modelos bajo encargo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__image-frame">
+            <img
+              src="img/hero-bolsos.jpg"
+              alt="Colección de bolsos seleccionados en tonos cognac y marfil"
+              class="hero__image"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparativa clara de las dos modalidades -->
+    <section class="modes" aria-label="Modalidades de compra">
+      <div class="container modes__grid">
+        <article class="mode-card mode-card--disponible">
+          <div class="mode-card__header">
+            <span class="badge badge--disponible">Entrega inmediata</span>
+            <span class="mode-card__icon" aria-hidden="true">✦</span>
+          </div>
+          <h2 class="mode-card__title">Bolsos disponibles</h2>
+          <p class="mode-card__text">
+            Piezas que ya tenemos en inventario físico. Las empacamos y despachamos en 24 a 48
+            horas o puedes coordinar entrega el mismo día.
+          </p>
+          <button type="button" class="mode-card__link" data-quick-filter="disponible">
+            Filtrar disponibles →
+          </button>
+        </article>
+
+        <article class="mode-card mode-card--encargo">
+          <div class="mode-card__header">
+            <span class="badge badge--encargo">Traído bajo pedido</span>
+            <span class="mode-card__icon" aria-hidden="true">◷</span>
+          </div>
+          <h2 class="mode-card__title">Compra bajo encargo</h2>
+          <p class="mode-card__text">
+            Modelos exclusivos que traemos especialmente para ti bajo pedido. Reserva con el
+            <span id="texto-anticipo">50%</span> y paga el resto al recibir.
+          </p>
+          <button type="button" class="mode-card__link" data-quick-filter="encargo">
+            Filtrar bajo encargo →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Catálogo interactivo -->
+    <section class="catalog" id="catalogo">
+      <div class="container">
+        <div class="catalog__header">
+          <div>
+            <p class="eyebrow">Nuestro catálogo</p>
+            <h2 class="section-title">Encuentra tu próximo bolso</h2>
+          </div>
+
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="buscador-productos"
+              placeholder="Buscar por nombre, color o estilo..."
+              aria-label="Buscar bolsos"
+            />
+          </div>
+        </div>
+
+        <!-- Filtros principales de disponibilidad -->
+        <div class="catalog__controls">
+          <div class="status-tabs" role="tablist" aria-label="Filtrar por disponibilidad">
+            <button
+              type="button"
+              class="status-tab is-active"
+              role="tab"
+              aria-selected="true"
+              data-estado="todos"
+            >
+              Todos <span class="tab-count" id="count-todos">0</span>
+            </button>
+            <button
+              type="button"
+              class="status-tab"
+              role="tab"
+              aria-selected="false"
+              data-estado="disponible"
+            >
+              <span class="status-dot status-dot--disponible"></span>
+              Disponibles ahora <span class="tab-count" id="count-disponible">0</span>
+            </button>
+            <button
+              type="button"
+              class="status-tab"
+              role="tab"
+              aria-selected="false"
+              data-estado="encargo"
+            >
+              <span class="status-dot status-dot--encargo"></span>
+              Bajo encargo <span class="tab-count" id="count-encargo">0</span>
+            </button>
+          </div>
+
+          <div class="category-pills" id="filtros-categoria" aria-label="Filtrar por categoría">
+            <!-- Se llena dinámicamente desde app.js -->
+          </div>
+        </div>
+
+        <!-- Cuadrícula de productos -->
+        <div class="product-grid" id="grid-productos" aria-live="polite">
+          <!-- Las tarjetas se generan automáticamente desde js/productos.js -->
+        </div>
+
+        <!-- Estado vacío cuando no hay resultados -->
+        <div class="empty-state" id="estado-vacio" hidden>
+          <p class="empty-state__title">No encontramos bolsos con ese filtro</p>
+          <p class="empty-state__text">
+            Prueba quitando la búsqueda o seleccionando otra categoría.
+          </p>
+          <button type="button" class="btn btn--outline" id="btn-limpiar-filtros">
+            Ver todo el catálogo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funcionan los encargos -->
+    <section class="how-it-works" id="como-funciona">
+      <div class="container">
+        <div class="section-heading section-heading--center">
+          <p class="eyebrow">Proceso simple y seguro</p>
+          <h2 class="section-title">¿Cómo funcionan los pedidos bajo encargo?</h2>
+          <p class="section-subtitle">
+            Si te enamoras de un diseño que no está en stock inmediato, puedes pedirlo en tres
+            pasos sencillos.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-card__num">01</span>
+            <h3 class="step-card__title">Elige modelo y color</h3>
+            <p class="step-card__text">
+              Abre el detalle del bolso bajo encargo, selecciona el color disponible del catálogo
+              y agrega una nota si necesitas indicar algún detalle de entrega.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">02</span>
+            <h3 class="step-card__title">Envía tu pedido</h3>
+            <p class="step-card__text">
+              Agrégalo a tu bolsa y envía el resumen automático por WhatsApp. Confirmamos tiempo
+              estimado y datos para tu anticipo.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">03</span>
+            <h3 class="step-card__title">Recibe tu bolso</h3>
+            <p class="step-card__text">
+              Te avisamos apenas llegue tu bolso, te enviamos fotos reales antes del despacho
+              y coordinamos la entrega final.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="footer__brand" id="footer-nombre">Tata-Lyvo</p>
+        <p class="footer__text" id="footer-envio">
+          Envíos a todo el país · Retiro local disponible
+        </p>
+      </div>
+      <div class="footer__links">
+        <a href="#catalogo" data-quick-filter="disponible">Disponibles</a>
+        <a href="#catalogo" data-quick-filter="encargo">Bajo encargo</a>
+        <a href="#como-funciona">Cómo encargar</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle de producto -->
+  <div class="modal-backdrop" id="modal-producto" hidden aria-hidden="true">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-titulo"
+    >
+      <button type="button" class="icon-close modal__close" id="btn-cerrar-modal" aria-label="Cerrar detalle">
+        ✕
+      </button>
+
+      <div class="modal__grid">
+        <div class="modal__media">
+          <img id="modal-imagen" src="" alt="" />
+        </div>
+
+        <div class="modal__body">
+          <div class="modal__badges" id="modal-badges"></div>
+          <h2 class="modal__title" id="modal-titulo"></h2>
+          <p class="modal__price" id="modal-precio"></p>
+          <p class="modal__desc" id="modal-descripcion"></p>
+
+          <dl class="modal__specs">
+            <div>
+              <dt>Medidas</dt>
+              <dd id="modal-medidas"></dd>
+            </div>
+            <div>
+              <dt>Material</dt>
+              <dd id="modal-material"></dd>
+            </div>
+            <div>
+              <dt>Tiempo estimado</dt>
+              <dd id="modal-entrega"></dd>
+            </div>
+          </dl>
+
+          <!-- Selector de color -->
+          <div class="modal__field">
+            <label class="field-label" id="label-color">Color</label>
+            <div class="color-options" id="modal-colores"></div>
+          </div>
+
+          <!-- Nota opcional para pedidos bajo encargo -->
+          <div class="modal__field" id="campo-nota-encargo" hidden>
+            <label class="field-label" for="input-nota-encargo">
+              Nota para tu encargo <span class="field-label__opt">(opcional)</span>
+            </label>
+            <input
+              type="text"
+              id="input-nota-encargo"
+              class="text-input"
+              placeholder="Ej: Es para regalo, horario de entrega preferido..."
+              maxlength="120"
+            />
+          </div>
+
+          <div class="modal__notice" id="modal-aviso-encargo" hidden>
+            Este modelo se solicita <strong>bajo encargo</strong>. Se reserva con un anticipo y
+            te avisamos por WhatsApp en cuanto llegue.
+          </div>
+
+          <button type="button" class="btn btn--primary btn--full" id="btn-modal-agregar">
+            Agregar a mi bolsa
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel lateral de bolsa / carrito -->
+  <div class="drawer-backdrop" id="carrito-backdrop" hidden aria-hidden="true">
+    <aside
+      class="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-titulo"
+    >
+      <div class="drawer__header">
+        <div>
+          <h2 class="drawer__title" id="drawer-titulo">Tu bolsa de pedido</h2>
+          <p class="drawer__subtitle" id="drawer-subtitulo">0 artículos seleccionados</p>
+        </div>
+        <button type="button" class="icon-close" id="btn-cerrar-carrito" aria-label="Cerrar bolsa">
+          ✕
+        </button>
+      </div>
+
+      <div class="drawer__content" id="lista-carrito">
+        <!-- Items del carrito -->
+      </div>
+
+      <div class="drawer__footer" id="carrito-footer" hidden>
+        <div class="drawer__notice" id="carrito-aviso-encargo" hidden>
+          Tu pedido incluye piezas <strong>bajo encargo</strong>. Al confirmar por WhatsApp te
+          indicaremos fecha estimada de entrega y datos de anticipo.
+        </div>
+
+        <div class="drawer__customer">
+          <input
+            type="text"
+            id="cliente-nombre"
+            class="text-input"
+            placeholder="Tu nombre (opcional para el mensaje)"
+          />
+        </div>
+
+        <div class="drawer__totals">
+          <div class="total-row">
+            <span>Total estimado</span>
+            <strong id="carrito-total">$0</strong>
+          </div>
+          <div class="total-row total-row--sub" id="fila-anticipo" hidden>
+            <span>Anticipo sugerido (encargos)</span>
+            <span id="carrito-anticipo">$0</span>
+          </div>
+        </div>
+
+        <div class="drawer__actions">
+          <button type="button" class="btn btn--whatsapp btn--full" id="btn-enviar-whatsapp">
+            Enviar pedido por WhatsApp
+          </button>
+          <button type="button" class="btn btn--outline btn--full" id="btn-copiar-pedido">
+            Copiar resumen del pedido
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Notificación flotante (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/productos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

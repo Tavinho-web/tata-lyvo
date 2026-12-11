@@ -1,0 +1,6 @@
+# Editor local (solo para tu computadora, no se sube a la nube)
+panel-local.html
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
